@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texas Peças | Blog Informativo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #1a1a1a; line-height: 1.6; }
+    a { text-decoration: none; }
+    
+    /* TOPO (ANIMAÇÃO ORIGAMI 3D) */
+    .topo { background: linear-gradient(135deg, #111111, #c40000, #1a1a1a); color: #fff; padding: 70px 20px; position: relative; overflow: hidden; z-index: 1; }
+    .topo::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%); background-size: 100px 100px; background-position: 0 0, 50px 0, 50px -50px, 0px 50px; animation: origamiTexas 15s infinite linear; z-index: -2; perspective: 1000px; }
+    .topo::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px); background-size: 40px 40px; animation: pontosFlutuantes 20s infinite alternate; z-index: -1; opacity: 0.8; }
+    @keyframes origamiTexas { 0% { background-position: 0 0, 50px 0, 50px -50px, 0px 50px; transform: rotateX(0deg) rotateY(0deg) scale(1); } 25% { transform: rotateX(2deg) rotateY(-2deg) scale(1.02); } 50% { background-position: 100px 100px, 150px 100px, 150px 50px, 100px 150px; transform: rotateX(-1deg) rotateY(3deg) scale(1); } 75% { transform: rotateX(3deg) rotateY(1deg) scale(1.01); } 100% { background-position: 200px 200px, 250px 200px, 250px 150px, 200px 250px; transform: rotateX(0deg) rotateY(0deg) scale(1); } }
+    @keyframes pontosFlutuantes { 0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; } 50% { transform: translateY(-20px) translateX(10px) scale(1.1); opacity: 0.9; } 100% { transform: translateY(10px) translateX(-15px) scale(1); opacity: 0.7; } }
+
+    .topo .conteudo { max-width: 1180px; margin: 0 auto; position: relative; z-index: 10; }
+    .marca { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-bottom: 18px; }
+    .topo h1 { font-size: 48px; max-width: 760px; line-height: 1.1; margin-bottom: 18px; }
+    .topo p { max-width: 700px; font-size: 18px; color: rgba(255,255,255,.92); margin-bottom: 28px; }
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .botao-principal, .botao-secundario { display: inline-block; padding: 14px 22px; border-radius: 10px; font-weight: bold; transition: .2s ease; }
+    .botao-principal { background: #fff; color: #c40000; }
+    .botao-secundario { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .secao { padding: 55px 20px; }
+
+    @keyframes bannerFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+    .banner-frete {
+      max-width: 1180px; margin: 25px auto; padding: 35px; 
+      background: linear-gradient(45deg, #111, #c40000); 
+      border-radius: 20px; color: #fff; text-align: center; 
+      position: relative; overflow: hidden; 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      animation: bannerFloat 4s ease-in-out infinite;
+    }
+
+    .titulo-secao { margin-bottom: 35px; position: relative; }
+    .titulo-secao span { color: #c40000; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 5px; }
+    .titulo-secao h2 { font-size: 36px; margin-top: 8px; display: inline-block; position: relative; }
+    .titulo-secao h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 0; height: 4px; background: #c40000; transition: width 0.5s ease; animation: linhaCorre 4s infinite; }
+    @keyframes linhaCorre { 0% { width: 0; left: 0; } 50% { width: 100%; left: 0; } 100% { width: 0; left: 100%; } }
+
+    .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.08); transition: .2s ease; height: fit-content; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+    .card-topo { height: 190px; background: linear-gradient(135deg, #c40000, #1a1a1a); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 58px; font-weight: bold; }
+    .card-topo img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 12px; }
+    .card-conteudo { padding: 24px; }
+    .tag { display: inline-block; background: #ffe3e3; color: #b00000; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 14px; }
+    .card h3 { font-size: 24px; margin-bottom: 12px; }
+    .card p { color: #5e5e5e; font-size: 15px; margin-bottom: 18px; }
+    .card h4 { font-size: 16px; margin-bottom: 10px; }
+    .lista { list-style: none; margin-bottom: 20px; }
+    .lista li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #4d4d4d; font-size: 15px; }
+    .lista li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #c40000; position: absolute; left: 0; top: 9px; }
+    .link-card { display: inline-block; background: #111111; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: bold; border: none; cursor: pointer; width: 100%; text-align: center; }
+    .extra { display: none; margin-top: 15px; padding: 15px; border-top: 1px solid #eee; color: #444; font-size: 14px; background: #fcfcfc; border-radius: 10px; line-height: 1.5; }
+    .extra strong { color: #c40000; display: block; margin-top: 10px; margin-bottom: 5px; }
+
+    .post-destaque-linha { background: #fff; border-radius: 20px; padding: 40px; margin: 40px auto; box-shadow: 0 8px 24px rgba(0,0,0,.08); border-left: 6px solid #c40000; max-width: 1180px; }
+
+    .banner-insta-animado { max-width: 1180px; margin: 40px auto; padding: 60px 40px; background: linear-gradient(135deg, #111111, #c40000, #8b0000); border-radius: 30px; color: #fff; text-align: center; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(196, 0, 0, 0.2); }
+    .banner-insta-animado::after { content: ''; position: absolute; top: -50%; left: -60%; width: 30%; height: 200%; background: rgba(255, 255, 255, 0.2); transform: rotate(30deg); animation: brilhoBanner 4s infinite ease-in-out; }
+    @keyframes brilhoBanner { 0% { left: -60%; } 20% { left: 120%; } 100% { left: 120%; } }
+    .btn-insta-texas { display: inline-block; background: #fff; color: #111; padding: 16px 45px; border-radius: 100px; font-weight: 800; text-transform: uppercase; margin-top: 20px; }
+
+    .banner-orcamento { background: #fff; border-radius: 20px; padding: 40px; margin: 40px auto; box-shadow: 0 8px 24px rgba(0,0,0,.08); border-left: 6px solid #c40000; text-align: center; max-width: 1180px; }
+    .condicoes { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; }
+    .condicao-item { background: #fcfcfc; border: 1px solid #eee; border-radius: 10px; padding: 20px; flex: 1; min-width: 250px; text-align: left; }
+    .btn-orcamento-whatsapp { display: inline-block; background: #c40000; color: #fff; padding: 16px 30px; border-radius: 10px; font-weight: bold; }
+
+    footer { background: #111111; color: #fff; padding: 40px 20px; }
+    .rodape-conteudo { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; max-width: 1180px; margin: 0 auto; }
+    .whatsapp { display: inline-block; background: #c40000; color: #fff; padding: 14px 22px; border-radius: 10px; font-weight: bold; }
+    @media (max-width: 980px) { .grid-posts { grid-template-columns: 1fr 1fr; } .condicoes { flex-direction: column; } }
+    @media (max-width: 700px) { .grid-posts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <div class="marca">TEXAS PEÇAS • BLOG AUTOMOTIVO</div>
+      <h1>Não espere o barulho virar prejuízo: identifique falhas antes de ir à oficina</h1>
+      <p>Expertise técnica e peças de alta qualidade. Entenda o coração do seu carro, antecipe problemas mecânicos e conte com o suporte especializado da Texas Peças.</p>
+      <div class="botoes">
+        <a href="https://wa.me/556294057771" class="botao-principal">WhatsApp</a>
+        <a href="https://instagram.com/texaspecas" class="botao-secundario">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner-frete">
+      <h2 style="font-size: 32px; text-transform: uppercase;">Frete Grátis para todo o Brasil</h2>
+      <p style="font-size: 20px; font-weight: bold; margin-top: 5px;">Descontos exclusivos de até 40%!</p>
+  </div>
+
+  <section style="max-width: 1180px; margin: 30px auto; display: flex; align-items: center; gap: 30px; padding: 25px; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.05);">
+    <div style="flex: 0 0 30%; text-align: center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/679/679821.png" alt="Envio Seguro" style="width: 100%; max-width: 150px; height: auto; opacity: 0.8;">
+    </div>
+    <div style="flex: 1;">
+        <span style="color: #c40000; font-weight: bold; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Logística Especializada</span>
+        <h2 style="font-size: 28px; margin: 10px 0; color: #111;">Envio Blindado Texas</h2>
+        <p style="color: #555; font-size: 16px; line-height: 1.6;">Sabemos que peças automotivas podem ser frágeis ou pesadas. Por isso, na <strong>Texas Peças</strong>, cada item passa por uma conferência rigorosa e é embalado com proteção reforçada. Garantimos que sua peça chegue sem avarias, pronta para a instalação, em qualquer cidade do Brasil.</p>
+    </div>
+  </section>
+
+  <article class="post-destaque-linha">
+    <h2 style="margin-bottom:15px;">Compromisso Texas Peças</h2>
+    <p>Somos a <strong>Texas Peças</strong> e desenvolvemos esse blog informativo no intuito de ajudar e facilitar no dia a dia. Aqui compartilhamos conhecimento sobre toda a mecânica do seu carro, tiramos todas as dúvidas também e, claro, sem compromisso. Nosso objetivo é que você entenda exatamente o que está acontecendo com o seu veículo antes mesmo de chegar à oficina.</p>
+  </article>
+
+  <section class="secao" id="pecas">
+    <div class="titulo-secao" style="max-width: 1180px; margin: 0 auto 35px auto;">
+      <span>Informações automotivas</span>
+      <h2>Peças, funções e sinais de desgaste</h2>
+    </div>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="bomba de oleo.jpg" alt="Bomba de Óleo"></div>
+        <div class="card-conteudo">
+          <span class="tag">Motor</span>
+          <h3>Bomba de Óleo</h3>
+          <p>O coração do sistema de lubrificação, responsável por forçar o óleo sob pressão para todas as galerias internas do motor, protegendo os metais contra o atrito fatal.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Luz de pressão do óleo piscando no painel em marcha lenta</li>
+            <li>Ruídos metálicos intensos e batidas no motor</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">A bomba deve vencer a resistência das galerias para formar a <strong>cunha hidrodinâmica</strong>. Sem pressão, o motor funde em menos de 1km. <strong>Causa comum:</strong> Obstrução por borra no pré-filtro (pescador). <strong>Dica Texas:</strong> Utilize óleos que atendam às normas API/ACEA específicas do seu manual.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-topo"><img src="amortecedor.jpg" alt="Amortecedor"></div>
+        <div class="card-conteudo">
+          <span class="tag">Suspensão</span>
+          <h3>Amortecedor</h3>
+          <p>O amortecedor melhora a estabilidade, controla as oscilações das molas e garante que os pneus mantenham contato constante com o asfalto em curvas e frenagens.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Carro pulando excessivamente após buracos</li>
+            <li>Vazamento de fluido hidráulico visível na peça</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Amortecedores fadigados aumentam a distância de frenagem em até 2 metros a 80km/h. <strong>Dica Texas:</strong> Troque sempre o par no mesmo eixo para garantir a simetria da carga hidráulica e convergência.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-topo"><img src="reservatorio.jpg" alt="Reservatório"></div>
+        <div class="card-conteudo">
+          <span class="tag">Arrefecimento</span>
+          <h3>Reservatório</h3>
+          <p>O reservatório de expansão armazena o líquido de arrefecimento e regula a pressão de todo o sistema térmico, evitando que o motor superaqueça.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Luz de temperatura acesa ou vapor no capô</li>
+            <li>Nível de líquido baixando constantemente</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Gerencia a <strong>pressurização do sistema</strong> para elevar o ponto de ebulição da água. <strong>Dica Texas:</strong> Nunca use água de torneira; o cloro causa eletrólise e corrói o cabeçote. Use aditivo orgânico.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="post-destaque-linha" style="max-width: 1180px; margin: 40px auto;">
+        <h2 style="margin-bottom:15px;">Destaque Técnico: Sistema de Arrefecimento</h2>
+        <p>O sistema de arrefecimento é o que separa um motor potente de um motor fundido. O uso de aditivos corretos (etileno glicol) é crucial para elevar o ponto de ebulição e evitar a <strong>cavitação</strong>, um fenômeno onde bolhas de vácuo implodem e "corroem" as pás da bomba d'água. Além disso, o aditivo estabiliza o pH, protegendo contra a oxidação galvânica interna das galerias. Verifique o nível semanalmente para evitar danos térmicos irreversíveis.</p>
+    </article>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 24px auto 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="bico injetor.jpg" alt="Bico Injetor"></div>
+        <div class="card-conteudo">
+          <span class="tag">Injeção</span>
+          <h3>Bico Injetor</h3>
+          <p>Válvula de alta precisão que pulveriza o combustível na medida exata para garantir a queima perfeita, entregando potência e economia ao veículo.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Falhas, engasgos ou perda de potência nas subidas</li>
+            <li>Aumento drástico no consumo de combustível</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Realiza a <strong>atomização</strong> do combustível sob pulsos de milissegundos. Bicos sujos causam carbonização de válvulas. <strong>Dica Texas:</strong> Verifique a vazão e a estanqueidade para evitar o "gotejamento" que lava o cilindro.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-topo"><img src="coxim motor.jpg" alt="Coxim"></div>
+        <div class="card-conteudo">
+          <span class="tag">Estrutura</span>
+          <h3>Coxim</h3>
+          <p>O coxim isola as vibrações naturais do motor e câmbio, impedindo que os impactos mecânicos sejam transmitidos para a cabine e o volante do motorista.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Estalos fortes ao arrancar ou trocar marchas</li>
+            <li>Vibração excessiva sentida no painel do carro</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Projetado para absorver o torque e o <strong>NVH</strong> (ruído e vibração). Quando a borracha rompe, o motor fica desalinhado. <strong>Dica Texas:</strong> Verifique os coxins se houver dificuldade para engatar as marchas.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-topo"><img src="caixa de direção.jpg" alt="Caixa de Direção"></div>
+        <div class="card-conteudo">
+          <span class="tag">Direção</span>
+          <h3>Caixa de Direção</h3>
+          <p>Mecanismo fundamental que converte o movimento do volante no direcionamento das rodas, garantindo precisão e segurança total ao condutor.</p>
+          <h4>Sinais de problema:</h4>
+          <ul class="lista">
+            <li>Folga ou "jogo" excessivo ao virar o volante</li>
+            <li>Barulho metálico em ruas irregulares ou paralelepípedos</li>
+          </ul>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Mecanismo de pinhão e cremalheira. Folgas comprometem a <strong>geometria de esterçamento</strong>. <strong>Dica Texas:</strong> Mantenha as coifas íntegras; areia interna atua como lixa e destrói as vedações.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="post-destaque-linha" style="max-width: 1180px; margin: 40px auto;">
+        <h2 style="margin-bottom:15px;">Destaque Técnico: Sistema de Travagem</h2>
+        <p>A segurança começa nos freios, mas depende da termodinâmica. O fluido de freio é <strong>higroscópico</strong>, absorvendo umidade do ar. Quando a água ferve em frenagens intensas, cria bolhas de ar (vapor lock), deixando o pedal esponjoso. Pastilhas gastas geram superaquecimento que deforma os discos (fading), reduzindo drasticamente o coeficiente de atrito necessário para a parada segura do veículo.</p>
+    </article>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 24px auto 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="vela inginção.jpg" alt="Vela de Ignição"></div>
+        <div class="card-conteudo">
+          <span class="tag">Ignição</span>
+          <h3>Vela de Ignição</h3>
+          <p>Gera a faísca necessária para a combustão interna. Velas em bom estado garantem uma queima limpa e eficiente do combustível no motor.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Rompe a rigidez dielétrica do ar para iniciar a combustão. <strong>Dica Texas:</strong> Velas com eletrodo gasto exigem maior voltagem, o que pode queimar os cabos ou a própria bobina.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="bobina de ignição.jpg" alt="Bobina de Ignição"></div>
+        <div class="card-conteudo">
+          <span class="tag">Ignição</span>
+          <h3>Bobina de Ignição</h3>
+          <p>Transforma a baixa tensão da bateria em altíssima voltagem para que as velas produzam a centelha de ignição necessária.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Funciona como um transformador indutivo. <strong>Dica Texas:</strong> Fugas de corrente na bobina causam "missfire" (falha de ignição), o que danifica gravemente o catalisador.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="filtro de ar.jpg" alt="Filtro de Ar"></div>
+        <div class="card-conteudo">
+          <span class="tag">Manutenção</span>
+          <h3>Filtro de Ar</h3>
+          <p>Elaborado para reter impurezas do ar externo, garantindo que apenas ar limpo e livre de partículas abrasivas entre na câmara de combustão.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Elemento de papel microporoso. <strong>Dica Texas:</strong> Filtro sujo altera a leitura do sensor MAF e aumenta o consumo em até 10%. Nunca limpe o filtro com ar comprimido.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="post-destaque-linha" style="max-width: 1180px; margin: 40px auto;">
+        <h2 style="margin-bottom:15px;">Destaque Técnico: Ignição e Consumo</h2>
+        <p>Velas e cabos são os maiores responsáveis pela saúde do seu bolso. Cabos ressecados apresentam alta resistência elétrica, forçando a bobina a trabalhar acima do limite térmico para gerar a centelha. Esse esforço queima componentes caros prematuramente. Uma queima ineficiente resulta em combustível não queimado no escape, destruindo o catalisador e gerando perda imediata de torque.</p>
+    </article>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 24px auto 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="correia dentada.jpg" alt="Correia Dentada"></div>
+        <div class="card-conteudo">
+          <span class="tag">Motor</span>
+          <h3>Correia Dentada</h3>
+          <p>Sincroniza o movimento das válvulas com os pistões. Uma falha nesta peça causa a destruição completa do cabeçote do motor.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Mantém a fase mecânica do motor. <strong>Dica Texas:</strong> A troca deve ser feita por quilometragem ou tempo (geralmente 5 anos), pois a borracha sofre fadiga química mesmo parada.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="alternador.jpg" alt="Alternador"></div>
+        <div class="card-conteudo">
+          <span class="tag">Elétrico</span>
+          <h3>Alternador</h3>
+          <p>Gerador que recarrega a bateria e mantém todos os sistemas elétricos (faróis e injeção) funcionando com o motor girando.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Converte energia mecânica em elétrica via indução. <strong>Dica Texas:</strong> Oscilações na voltagem podem "enlouquecer" a central eletrônica (ECU) gerando códigos de erro falsos.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="bateria.jpg" alt="Bateria"></div>
+        <div class="card-conteudo">
+          <span class="tag">Elétrico</span>
+          <h3>Bateria</h3>
+          <p>Coração elétrico do carro. Armazena a energia química necessária para o motor de arranque dar o giro inicial e alimentar os módulos.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Avalie sempre o <strong>CCA (corrente de partida a frio)</strong>. <strong>Dica Texas:</strong> Baterias de baixa qualidade em carros modernos com Start-Stop duram menos de 6 meses.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="post-destaque-linha" style="max-width: 1180px; margin: 40px auto;">
+        <h2 style="margin-bottom:15px;">Destaque Técnico: Preventiva vs. Corretiva</h2>
+        <p>Manutenção preventiva não é custo, é investimento com retorno imediato. Enquanto a revisão programada foca em ajustes e trocas de itens de baixo valor (filtros e fluidos), a manutenção corretiva ocorre quando o sistema já entrou em <strong>colapso mecânico</strong>. Um motor que funde por falta de óleo ou uma correia dentada que estoura custam, em média, 10 vezes mais do que as trocas preventivas desses componentes. Além da economia financeira, a preventiva garante a confiabilidade estrutural do veículo em rodovias.</p>
+    </article>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 24px auto 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="bomba de agua.jpg" alt="Bomba d'Água"></div>
+        <div class="card-conteudo">
+          <span class="tag">Arrefecimento</span>
+          <h3>Bomba d'Água</h3>
+          <p>Promove a circulação do líquido por todo o bloco e cabeçote, gerenciando a troca térmica vital do motor.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Vazamentos ou ruídos indicam fim da vida útil. Use sempre aditivo para evitar a corrosão química das pás internas (rotor).</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="pastilha de freio.jpg" alt="Pastilha de Freio"></div>
+        <div class="card-conteudo">
+          <span class="tag">Freios</span>
+          <h3>Pastilha de Freio</h3>
+          <p>Elemento de atrito responsável por parar o veículo ao pressionar os discos de freio através do sistema hidráulico.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Pastilhas vitrificadas perdem o coeficiente de atrito. Troque aos primeiros sinais de assobio metálico ou pedal baixo.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="disco de freio.jpg" alt="Disco de Freio"></div>
+        <div class="card-conteudo">
+          <span class="tag">Freios</span>
+          <h3>Disco de Freio</h3>
+          <p>Superfície metálica onde as pastilhas atuam. Sua integridade garante frenagens lineares e seguras em qualquer condição.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Discos abaixo da espessura mínima empenam facilmente por choque térmico, gerando vibrações fortes no volante ao frear.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="post-destaque-linha" style="max-width: 1180px; margin: 40px auto;">
+        <h2 style="margin-bottom:15px;">Destaque Técnico: Desempenho e Frenagem</h2>
+        <p>O conjunto pastilha e disco deve trabalhar em total harmonia mecânica. Discos riscados ou com "rebarba" destroem pastilhas novas prematuramente e reduzem a área de contato efetiva, aumentando perigosamente o tempo de resposta em emergências. A Texas Peças recomenda a inspeção do sistema de freio a cada 10.000km rodados.</p>
+    </article>
+
+    <div class="grid-posts" style="max-width: 1180px; margin: 24px auto 0 auto;">
+      <article class="card">
+        <div class="card-topo"><img src="terminal direção.jpg" alt="Terminal de Direção"></div>
+        <div class="card-conteudo">
+          <span class="tag">Direção</span>
+          <h3>Terminal de Direção</h3>
+          <p>Pivô articulável que transmite o movimento da caixa de direção para as mangas de eixo das rodas dianteiras.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Folgas no terminal causam instabilidade direcional ("jogo" no volante) e desgaste irregular acentuado nos pneus. Exige alinhamento após a troca.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="cabo de vela.jpg" alt="Cabo de Vela"></div>
+        <div class="card-conteudo">
+          <span class="tag">Ignição</span>
+          <h3>Cabo de Vela</h3>
+          <p>Conduz a alta voltagem da bobina até as velas dentro da câmara de combustão, resistindo a altas temperaturas.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Cabos com isolamento rompido geram fugas de corrente, causando falhas de cilindro ("engasgos") e desperdício severo de combustível.</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-topo"><img src="junta cabeçote.jpg" alt="Junta Cabeçote"></div>
+        <div class="card-conteudo">
+          <span class="tag">Motor</span>
+          <h3>Junta Cabeçote</h3>
+          <p>Veda perfeitamente a união entre o bloco do motor e o cabeçote, isolando fluidos e mantendo a compressão.</p>
+          <button class="link-card" onclick="toggleInfo(this)">Saiba mais</button>
+          <div class="extra">Uma junta queimada permite a mistura fatal de água no óleo. Sinais: fumaça branca no escape e aspecto de "maionese" na tampa do óleo.</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="banner-orcamento">
+        <h2>Expertise Técnica com as Melhores Condições</h2>
+        <p>Faça seu orçamento pelo WhatsApp e garanta peças de procedência com <strong>envio blindado para todo o Brasil.</strong></p>
+        <div class="condicoes">
+            <div class="condicao-item"><h4>Economia Real</h4><p>Pagamentos à vista com descontos exclusivos de até <strong>40%</strong>.</p></div>
+            <div class="condicao-item"><h4>Facilidade</h4><p>Parcelamos em até <strong>12x sem juros</strong> no cartão.</p></div>
+        </div>
+        <a href="https://wa.me/556294057771" class="btn-orcamento-whatsapp">Solicitar Orçamento Técnico Nacional</a>
+    </article>
+
+    <div class="banner-insta-animado" style="max-width: 1180px; margin: 40px auto;">
+        <h2>Siga a @texaspecas no Instagram</h2>
+        <p>Dicas técnicas exclusivas, bastidores e as melhores ofertas de peças com envio para todo o Brasil.</p>
+        <a href="https://instagram.com/texaspecas" target="_blank" class="btn-insta-texas">Acessar Perfil Oficial</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="rodape-conteudo">
+      <div class="rodape-info">
+        <h3>Texas Peças</h3>
+        <p>Peças com procedência garantida e o suporte técnico que você precisa. Atendemos todo o Brasil.</p>
+      </div>
+      <a href="https://wa.me/556294057771" class="whatsapp">Chamar no WhatsApp</a>
+    </div>
+  </footer>
+
+<script>
+function toggleInfo(btn) {
+  var extra = btn.nextElementSibling;
+  if (extra.style.display === "none" || extra.style.display === "") {
+    extra.style.display = "block"; btn.innerText = "Mostrar menos";
+  } else {
+    extra.style.display = "none"; btn.innerText = "Saiba mais";
+  }
+}
+</script>
+</body>
+</html>
